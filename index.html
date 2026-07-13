@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Jewellery Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header>
+    <div class="logo">💎 Luxury Jewellery</div>
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="icons">
+        <i class="fa-solid fa-heart"></i>
+        <i class="fa-solid fa-cart-shopping"></i>
+        <i class="fa-solid fa-user"></i>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+    <div class="hero-text">
+        <p class="hero-sub">✨ Premium Collection 2026</p>
+        <h1>Timeless Elegance<br>Redefined</h1>
+        <p class="hero-desc">Discover handcrafted rings, necklaces, bracelets and earrings — made for those who appreciate true luxury.</p>
+        <div class="hero-btns">
+            <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+                <i class="fa-solid fa-gem"></i> Shop Now
+            </button>
+            <button class="hero-outline" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+                💰 View Pricing
+            </button>
+        </div>
+        <div class="hero-badges">
+            <span><i class="fa-solid fa-shield-halved"></i> 100% Authentic</span>
+            <span><i class="fa-solid fa-truck-fast"></i> Free Delivery</span>
+            <span><i class="fa-solid fa-rotate-left"></i> 7-Day Return</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================= 1. ABOUT ================= -->
+<section id="about" class="about">
+    <div class="about-content">
+        <div class="about-image">
+            <img id="aboutSliderImg" src="images/Diamond Ring/ring15.jpg" alt="About Luxury Jewellery">
+            <div class="about-img-badge">
+                <span>Est.</span>
+                <strong>2010</strong>
+            </div>
+            <div class="about-slide-dots" id="aboutDots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+        <div class="about-text">
+            <p class="section-tag">Who We Are</p>
+            <h2>About Luxury Jewellery</h2>
+            <p>Since 2010, Luxury Jewellery Store has been crafting timeless pieces that tell your story. We believe every piece of jewellery is more than an accessory — it's a memory, an emotion, a legacy.</p>
+            <p>Our skilled artisans combine traditional craftsmanship with modern design to create pieces that last a lifetime. From diamond rings to gold necklaces, every item is crafted with care and precision.</p>
+            <div class="about-stats">
+                <div class="stat">
+                    <h3>15+</h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="stat">
+                    <h3>10K+</h3>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="stat">
+                    <h3>500+</h3>
+                    <p>Unique Designs</p>
+                </div>
+                <div class="stat">
+                    <h3>50+</h3>
+                    <p>Awards Won</p>
+                </div>
+            </div>
+            <button class="about-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+                <i class="fa-solid fa-envelope"></i> Get In Touch
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= 2. FEATURED PRODUCTS ================= -->
+<section class="products" id="products">
+    <div class="section-header">
+        <p class="section-tag">Our Collection</p>
+        <h2>Featured Products</h2>
+        <p class="section-sub">Handpicked premium pieces for every occasion</p>
+    </div>
+
+    <div class="product-container">
+
+        <div class="card" onclick="window.location.href='ring.html'">
+            <div class="card-badge">Best Seller</div>
+            <img src="images/Diamond Ring/ring1.jpg" alt="Diamond Ring">
+            <div class="card-body">
+                <h3>Diamond Ring</h3>
+                <div class="card-stars">★★★★★</div>
+                <p class="card-price">$299</p>
+                <button onclick="event.stopPropagation(); window.location.href='ring.html'">
+                    <i class="fa-solid fa-eye"></i> View Details
+                </button>
+            </div>
+        </div>
+
+        <div class="card" onclick="window.location.href='necklace.html'">
+            <div class="card-badge new">New</div>
+            <img src="images/Gold neckless/neckless1.jpg" alt="Gold Necklace">
+            <div class="card-body">
+                <h3>Gold Necklace</h3>
+                <div class="card-stars">★★★★★</div>
+                <p class="card-price">$350</p>
+                <button onclick="event.stopPropagation(); window.location.href='necklace.html'">
+                    <i class="fa-solid fa-eye"></i> View Details
+                </button>
+            </div>
+        </div>
+
+        <div class="card" onclick="window.location.href='earring.html'">
+            <img src="images/Earring/earring1.jpg" alt="Luxury Earrings">
+            <div class="card-body">
+                <h3>Luxury Earrings</h3>
+                <div class="card-stars">★★★★★</div>
+                <p class="card-price">$180</p>
+                <button onclick="event.stopPropagation(); window.location.href='earring.html'">
+                    <i class="fa-solid fa-eye"></i> View Details
+                </button>
+            </div>
+        </div>
+
+        <div class="card" onclick="window.location.href='bracelet.html'">
+            <div class="card-badge sale">Sale</div>
+            <img src="images/gold bracelet/bracelet1.jpg" alt="Gold Bracelet">
+            <div class="card-body">
+                <h3>Gold Bracelet</h3>
+                <div class="card-stars">★★★★★</div>
+                <p class="card-price">$250</p>
+                <button onclick="event.stopPropagation(); window.location.href='bracelet.html'">
+                    <i class="fa-solid fa-eye"></i> View Details
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= 3. PRICING SECTION ================= -->
+<section class="pricing-section" id="pricing">
+    <div class="section-header">
+        <p class="section-tag">Our Pricing</p>
+        <h2>Choose Your Collection</h2>
+        <p class="section-sub">Transparent pricing — no hidden charges</p>
+    </div>
+
+    <div class="pricing-container">
+
+        <!-- Ring -->
+        <div class="pricing-card" onclick="window.location.href='ring.html'">
+            <div class="pricing-icon">💍</div>
+            <h3>Diamond Ring</h3>
+            <div class="pricing-price">
+                <span class="old-price">$399</span>
+                <span class="new-price">$299</span>
+            </div>
+            <p class="pricing-save">You save $100!</p>
+            <ul class="pricing-features">
+                <li><i class="fa-solid fa-check"></i> Premium Certified Diamond</li>
+                <li><i class="fa-solid fa-check"></i> 32 Designs Available</li>
+                <li><i class="fa-solid fa-check"></i> Custom Engraving</li>
+                <li><i class="fa-solid fa-check"></i> Lifetime Polish Guarantee</li>
+                <li><i class="fa-solid fa-check"></i> Free Gift Box</li>
+                <li><i class="fa-solid fa-check"></i> Free Delivery</li>
+            </ul>
+            <button onclick="event.stopPropagation(); window.location.href='ring.html'">
+                Shop Now <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Necklace — Featured -->
+        <div class="pricing-card featured">
+            <div class="pricing-popular">⭐ Most Popular</div>
+            <div class="pricing-icon">📿</div>
+            <h3>Gold Necklace</h3>
+            <div class="pricing-price">
+                <span class="old-price">$499</span>
+                <span class="new-price">$350</span>
+            </div>
+            <p class="pricing-save">You save $149!</p>
+            <ul class="pricing-features">
+                <li><i class="fa-solid fa-check"></i> 22-Karat Pure Gold</li>
+                <li><i class="fa-solid fa-check"></i> 34 Designs Available</li>
+                <li><i class="fa-solid fa-check"></i> Adjustable Chain</li>
+                <li><i class="fa-solid fa-check"></i> Tarnish-Resistant Coating</li>
+                <li><i class="fa-solid fa-check"></i> Free Gift Box</li>
+                <li><i class="fa-solid fa-check"></i> Free Delivery</li>
+            </ul>
+            <button onclick="window.location.href='necklace.html'">
+                Shop Now <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Earrings -->
+        <div class="pricing-card" onclick="window.location.href='earring.html'">
+            <div class="pricing-icon">✨</div>
+            <h3>Luxury Earrings</h3>
+            <div class="pricing-price">
+                <span class="old-price">$249</span>
+                <span class="new-price">$180</span>
+            </div>
+            <p class="pricing-save">You save $69!</p>
+            <ul class="pricing-features">
+                <li><i class="fa-solid fa-check"></i> Gold-Plated Design</li>
+                <li><i class="fa-solid fa-check"></i> 33 Designs Available</li>
+                <li><i class="fa-solid fa-check"></i> Lightweight & Comfy</li>
+                <li><i class="fa-solid fa-check"></i> Anti-Allergic Material</li>
+                <li><i class="fa-solid fa-check"></i> Free Gift Box</li>
+                <li><i class="fa-solid fa-check"></i> Free Delivery</li>
+            </ul>
+            <button onclick="event.stopPropagation(); window.location.href='earring.html'">
+                Shop Now <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Bracelet -->
+        <div class="pricing-card" onclick="window.location.href='bracelet.html'">
+            <div class="pricing-icon">💛</div>
+            <h3>Gold Bracelet</h3>
+            <div class="pricing-price">
+                <span class="old-price">$349</span>
+                <span class="new-price">$250</span>
+            </div>
+            <p class="pricing-save">You save $99!</p>
+            <ul class="pricing-features">
+                <li><i class="fa-solid fa-check"></i> High-Quality Gold</li>
+                <li><i class="fa-solid fa-check"></i> 33 Designs Available</li>
+                <li><i class="fa-solid fa-check"></i> Adjustable Size</li>
+                <li><i class="fa-solid fa-check"></i> Scratch Resistant</li>
+                <li><i class="fa-solid fa-check"></i> Free Gift Box</li>
+                <li><i class="fa-solid fa-check"></i> Free Delivery</li>
+            </ul>
+            <button onclick="event.stopPropagation(); window.location.href='bracelet.html'">
+                Shop Now <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+    <div class="section-header">
+        <p class="section-tag">What We Offer</p>
+        <h2>Our Services</h2>
+        <p class="section-sub">We go beyond just selling jewellery</p>
+    </div>
+    <div class="service-box">
+        <div>
+            <i class="fa-solid fa-truck-fast"></i>
+            <h3>Free Delivery</h3>
+            <p>Worldwide shipping on all orders above $100</p>
+        </div>
+        <div>
+            <i class="fa-solid fa-rotate-left"></i>
+            <h3>Easy Returns</h3>
+            <p>7 days hassle-free return policy</p>
+        </div>
+        <div>
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>Authentic Quality</h3>
+            <p>100% certified genuine jewellery</p>
+        </div>
+        <div>
+            <i class="fa-solid fa-headset"></i>
+            <h3>24/7 Support</h3>
+            <p>Always here to assist you anytime</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section id="reviews">
+    <div class="section-header">
+        <p class="section-tag">Testimonials</p>
+        <h2>Customer Reviews</h2>
+        <p class="section-sub">What our happy customers say about us</p>
+    </div>
+    <div class="review-container">
+        <div class="review">
+            <div class="review-stars">★★★★★</div>
+            <p>"The diamond ring I ordered was absolutely stunning. Perfect for my engagement. Packaging was also very elegant!"</p>
+            <div class="reviewer">
+                <div class="reviewer-avatar">I</div>
+                <h4>Iqra Shahid</h4>
+            </div>
+        </div>
+        <div class="review">
+            <div class="review-stars">★★★★★</div>
+            <p>"Excellent customer service and fast delivery. The gold necklace quality is beyond my expectations. Highly recommended!"</p>
+            <div class="reviewer">
+                <div class="reviewer-avatar">A</div>
+                <h4>Ayesha Khan</h4>
+            </div>
+        </div>
+        <div class="review">
+            <div class="review-stars">★★★★★</div>
+            <p>"I bought earrings as a gift for my sister. She absolutely loved them. Will definitely shop here again!"</p>
+            <div class="reviewer">
+                <div class="reviewer-avatar">F</div>
+                <h4>Fatima Khan</h4>
+            </div>
+        </div>
+        <div class="review">
+            <div class="review-stars">★★★★★</div>
+            <p>"The bracelet is gorgeous and arrived well within the promised time. Great quality at a fair price!"</p>
+            <div class="reviewer">
+                <div class="reviewer-avatar">S</div>
+                <h4>Sara Malik</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact-section">
+    <div class="contact-wrapper">
+        <div class="contact-info">
+            <p class="section-tag">Get In Touch</p>
+            <h2>Contact Us</h2>
+            <p>Have a question or want a custom order? We'd love to hear from you. Reach out and we'll respond within 24 hours.</p>
+            <div class="info-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <h4>Our Address</h4>
+                    <p>Shop 12, Gold Bazaar, Anarkali,<br>Lahore, Pakistan</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <h4>Phone Number</h4>
+                    <p>+92 300 1234567</p>
+                    <p>+92 42 3571 8899</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <h4>Email Address</h4>
+                    <p>info@luxuryjewellery.pk</p>
+                    <p>support@luxuryjewellery.pk</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                    <h4>Working Hours</h4>
+                    <p>Monday – Saturday: 10am – 8pm</p>
+                    <p>Sunday: 12pm – 6pm</p>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="contact-form">
+            <h3>Send Us a Message</h3>
+            <form onsubmit="sendMessage(event)">
+                <div class="form-row">
+                    <input type="text" id="cName" placeholder="Your Name" required>
+                    <input type="email" id="cEmail" placeholder="Your Email" required>
+                </div>
+                <input type="text" id="cPhone" placeholder="Phone Number">
+                <input type="text" id="cSubject" placeholder="Subject">
+                <textarea id="cMessage" rows="5" placeholder="Your Message..." required></textarea>
+                <button type="submit">
+                    <i class="fa-solid fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <div class="footer-top">
+        <div class="footer-col">
+            <h3>💎 Luxury Jewellery</h3>
+            <p>Crafting timeless elegance since 2010. Premium jewellery for every special moment in your life.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Our Products</h4>
+            <ul>
+                <li><a href="ring.html">Diamond Rings</a></li>
+                <li><a href="necklace.html">Gold Necklaces</a></li>
+                <li><a href="earring.html">Luxury Earrings</a></li>
+                <li><a href="bracelet.html">Gold Bracelets</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact Info</h4>
+            <p><i class="fa-solid fa-location-dot"></i> Anarkali, Lahore, Pakistan</p>
+            <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+            <p><i class="fa-solid fa-envelope"></i> info@luxuryjewellery.pk</p>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Luxury Jewellery Store. All Rights Reserved. Designed with ❤️ in Pakistan</p>
+    </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Necklace - Luxury Jewellery</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="logo">💎 Luxury Jewellery</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#products">Products</a></li>
+            <li><a href="index.html#search-section">Search</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="icons">
+        <i class="fa-solid fa-heart"></i>
+        <i class="fa-solid fa-cart-shopping"></i>
+        <i class="fa-solid fa-user"></i>
+    </div>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+    <a href="index.html">Home</a> <i class="fa-solid fa-chevron-right"></i>
+    <a href="index.html#products">Products</a> <i class="fa-solid fa-chevron-right"></i>
+    <span>Gold Necklace</span>
+</div>
+
+<!-- Product Section -->
+<section class="product-page">
+
+    <!-- Left: Gallery -->
+    <div class="product-gallery">
+        <button class="arrow left" onclick="previousImage()">❮</button>
+        <img id="mainImage" src="images/Gold neckless/neckless1.jpg" alt="Gold Necklace">
+        <button class="arrow right" onclick="nextImage()">❯</button>
+        <p class="img-counter"><span id="imgCurrent">1</span> / <span id="imgTotal"></span></p>
+
+        <div class="thumbnail-container" id="thumbContainer"></div>
+    </div>
+
+    <!-- Right: Info -->
+    <div class="product-info">
+        <p class="detail-tag">Gold Collection</p>
+        <h1>Luxury Gold Necklace</h1>
+        <h2>$350</h2>
+        <div class="rating">★★★★★ <span>(94 reviews)</span></div>
+        <p>Stunning 22-karat gold necklace with intricate handcrafted design. Perfect for weddings, parties and special occasions. A timeless piece that adds elegance to every look and complements all outfits beautifully.</p>
+
+        <h3>Quantity</h3>
+        <input type="number" value="1" min="1" id="qty">
+
+        <div class="buttons">
+            <button class="cart" onclick="addCart('Gold Necklace')">
+                <i class="fa-solid fa-cart-shopping"></i> Add To Cart
+            </button>
+            <button class="buy" onclick="buyNow()">Buy Now</button>
+            <button class="wish" onclick="addWishlistItem('Gold Necklace')">❤️ Wishlist</button>
+        </div>
+
+        <div class="features-grid">
+            <div class="feat"><i class="fa-solid fa-certificate"></i><span>22-Karat Gold</span></div>
+            <div class="feat"><i class="fa-solid fa-hand-sparkles"></i><span>Handcrafted</span></div>
+            <div class="feat"><i class="fa-solid fa-shield-halved"></i><span>Tarnish Resistant</span></div>
+            <div class="feat"><i class="fa-solid fa-gift"></i><span>Gift Ready</span></div>
+            <div class="feat"><i class="fa-solid fa-truck-fast"></i><span>Free Delivery</span></div>
+            <div class="feat"><i class="fa-solid fa-rotate-left"></i><span>7-Day Return</span></div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-bottom">
+        <p>© 2026 Luxury Jewellery Store. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+const images = [
+    "images/Gold neckless/neckless1.jpg","images/Gold neckless/neckless2.jpg",
+    "images/Gold neckless/neckless3.jpg","images/Gold neckless/neckless4.jpg",
+    "images/Gold neckless/neckless5.jpg","images/Gold neckless/neckless6.jpg",
+    "images/Gold neckless/neckless7.jpg","images/Gold neckless/neckless8.jpg",
+    "images/Gold neckless/neckless9.jpg","images/Gold neckless/neckless10.jpg",
+    "images/Gold neckless/neckless11.jpg","images/Gold neckless/neckless12.jpg",
+    "images/Gold neckless/neckless13.jpg","images/Gold neckless/neckless14.jpg",
+    "images/Gold neckless/neckless15.jpg","images/Gold neckless/neckless16.jpg",
+    "images/Gold neckless/neckless17.jpg","images/Gold neckless/neckless18.jpg",
+    "images/Gold neckless/neckless19.jpg","images/Gold neckless/neckless20.jpg",
+    "images/Gold neckless/neckless21.jpg","images/Gold neckless/neckless22.jpg",
+    "images/Gold neckless/neckless23.jpg","images/Gold neckless/neckless24.jpg",
+    "images/Gold neckless/neckless25.jpg","images/Gold neckless/neckless26.jpg",
+    "images/Gold neckless/neckless27.jpg","images/Gold neckless/neckless28.jpg",
+    "images/Gold neckless/neckless29.jpg","images/Gold neckless/neckless30.jpg",
+    "images/Gold neckless/neckless31.jpg","images/Gold neckless/neckless32.jpg",
+    "images/Gold neckless/neckless33.jpg","images/Gold neckless/neckless34.jpg"
+];
+let current = 0;
+
+const tc = document.getElementById("thumbContainer");
+document.getElementById("imgTotal").textContent = images.length;
+images.forEach(function(src, i) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Necklace " + (i+1);
+    img.onclick = function(){ showImage(i); };
+    tc.appendChild(img);
+});
+
+function showImage(index) {
+    current = index;
+    document.getElementById("mainImage").src = images[current];
+    document.getElementById("imgCurrent").textContent = current + 1;
+    document.querySelectorAll(".thumbnail-container img").forEach(function(t,i){
+        t.style.borderColor = i === current ? "#FFD700" : "transparent";
+    });
+}
+function nextImage() { showImage((current + 1) % images.length); }
+function previousImage() { showImage((current - 1 + images.length) % images.length); }
+
+setInterval(nextImage, 3500);
+
+const mi = document.getElementById("mainImage");
+mi.addEventListener("mouseover", function(){ mi.style.transform="scale(1.07)"; mi.style.transition=".4s"; });
+mi.addEventListener("mouseout",  function(){ mi.style.transform="scale(1)"; });
+
+function addCart(p)        { alert("✅ " + p + " Added To Cart!"); }
+function buyNow()          { alert("💎 Thank You For Your Purchase!"); }
+function addWishlistItem(p){ alert("❤️ " + p + " Added To Wishlist!"); }
+document.getElementById("qty").addEventListener("change", function(){ if(this.value<1) this.value=1; });
+showImage(0);
+</script>
+</body>
+</html>

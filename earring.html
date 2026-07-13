@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Earrings - Luxury Jewellery</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="logo">💎 Luxury Jewellery</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#products">Products</a></li>
+            <li><a href="index.html#search-section">Search</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="icons">
+        <i class="fa-solid fa-heart"></i>
+        <i class="fa-solid fa-cart-shopping"></i>
+        <i class="fa-solid fa-user"></i>
+    </div>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+    <a href="index.html">Home</a> <i class="fa-solid fa-chevron-right"></i>
+    <a href="index.html#products">Products</a> <i class="fa-solid fa-chevron-right"></i>
+    <span>Luxury Earrings</span>
+</div>
+
+<!-- Product Section -->
+<section class="product-page">
+
+    <!-- Left: Gallery -->
+    <div class="product-gallery">
+        <button class="arrow left" onclick="previousImage()">❮</button>
+        <img id="mainImage" src="images/Earring/earring1.jpg" alt="Luxury Earrings">
+        <button class="arrow right" onclick="nextImage()">❯</button>
+        <p class="img-counter"><span id="imgCurrent">1</span> / <span id="imgTotal"></span></p>
+
+        <div class="thumbnail-container" id="thumbContainer"></div>
+    </div>
+
+    <!-- Right: Info -->
+    <div class="product-info">
+        <p class="detail-tag">Earring Collection</p>
+        <h1>Luxury Earrings</h1>
+        <h2>$180</h2>
+        <div class="rating">★★★★★ <span>(76 reviews)</span></div>
+        <p>Gorgeous luxury earrings crafted with precision and style. Ideal for parties, weddings and daily wear. Lightweight yet stunning in appearance. Made with premium quality stones and gold plating that lasts for years.</p>
+
+        <h3>Quantity</h3>
+        <input type="number" value="1" min="1" id="qty">
+
+        <div class="buttons">
+            <button class="cart" onclick="addCart('Luxury Earrings')">
+                <i class="fa-solid fa-cart-shopping"></i> Add To Cart
+            </button>
+            <button class="buy" onclick="buyNow()">Buy Now</button>
+            <button class="wish" onclick="addWishlistItem('Luxury Earrings')">❤️ Wishlist</button>
+        </div>
+
+        <div class="features-grid">
+            <div class="feat"><i class="fa-solid fa-medal"></i><span>Gold Plated</span></div>
+            <div class="feat"><i class="fa-solid fa-feather"></i><span>Lightweight</span></div>
+            <div class="feat"><i class="fa-solid fa-heart-pulse"></i><span>Anti-Allergic</span></div>
+            <div class="feat"><i class="fa-solid fa-gift"></i><span>Gift Ready</span></div>
+            <div class="feat"><i class="fa-solid fa-truck-fast"></i><span>Free Delivery</span></div>
+            <div class="feat"><i class="fa-solid fa-rotate-left"></i><span>7-Day Return</span></div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-bottom">
+        <p>© 2026 Luxury Jewellery Store. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+const images = [
+    "images/Earring/earring1.jpg","images/Earring/earring2.jpg",
+    "images/Earring/earring3.jpg","images/Earring/earring4.jpg",
+    "images/Earring/earring5.jpg","images/Earring/earring6.jpg",
+    "images/Earring/earring7.jpg","images/Earring/earring8.jpg",
+    "images/Earring/earring9.jpg","images/Earring/earring10.jpg",
+    "images/Earring/earring11.jpg","images/Earring/earring12.jpg",
+    "images/Earring/earring13.jpg","images/Earring/earring14.jpg",
+    "images/Earring/earring15.jpg","images/Earring/earring16.jpg",
+    "images/Earring/earring17.jpg","images/Earring/earring18.jpg",
+    "images/Earring/earring19.jpg","images/Earring/earring20.jpg",
+    "images/Earring/earring21.jpg","images/Earring/earring22.jpg",
+    "images/Earring/earring23.webp","images/Earring/earring24.jpg",
+    "images/Earring/earring25.jpg","images/Earring/earring26.jpg",
+    "images/Earring/earring27.jpg","images/Earring/earring28.jpg",
+    "images/Earring/earring29.jpg","images/Earring/earring30.jpg",
+    "images/Earring/earring31.jpg","images/Earring/earring32.jpg",
+    "images/Earring/earring33.jpg"
+];
+let current = 0;
+
+const tc = document.getElementById("thumbContainer");
+document.getElementById("imgTotal").textContent = images.length;
+images.forEach(function(src, i) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Earring " + (i+1);
+    img.onclick = function(){ showImage(i); };
+    tc.appendChild(img);
+});
+
+function showImage(index) {
+    current = index;
+    document.getElementById("mainImage").src = images[current];
+    document.getElementById("imgCurrent").textContent = current + 1;
+    document.querySelectorAll(".thumbnail-container img").forEach(function(t,i){
+        t.style.borderColor = i === current ? "#FFD700" : "transparent";
+    });
+}
+function nextImage() { showImage((current + 1) % images.length); }
+function previousImage() { showImage((current - 1 + images.length) % images.length); }
+
+setInterval(nextImage, 3500);
+
+const mi = document.getElementById("mainImage");
+mi.addEventListener("mouseover", function(){ mi.style.transform="scale(1.07)"; mi.style.transition=".4s"; });
+mi.addEventListener("mouseout",  function(){ mi.style.transform="scale(1)"; });
+
+function addCart(p)        { alert("✅ " + p + " Added To Cart!"); }
+function buyNow()          { alert("💎 Thank You For Your Purchase!"); }
+function addWishlistItem(p){ alert("❤️ " + p + " Added To Wishlist!"); }
+document.getElementById("qty").addEventListener("change", function(){ if(this.value<1) this.value=1; });
+showImage(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diamond Ring - Luxury Jewellery</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="logo">💎 Luxury Jewellery</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#products">Products</a></li>
+            <li><a href="index.html#search-section">Search</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="icons">
+        <i class="fa-solid fa-heart"></i>
+        <i class="fa-solid fa-cart-shopping"></i>
+        <i class="fa-solid fa-user"></i>
+    </div>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+    <a href="index.html">Home</a> <i class="fa-solid fa-chevron-right"></i>
+    <a href="index.html#products">Products</a> <i class="fa-solid fa-chevron-right"></i>
+    <span>Diamond Ring</span>
+</div>
+
+<!-- Product Section -->
+<section class="product-page">
+
+    <!-- Left: Gallery -->
+    <div class="product-gallery">
+        <button class="arrow left" onclick="previousImage()">❮</button>
+        <img id="mainImage" src="images/Diamond Ring/ring1.jpg" alt="Diamond Ring">
+        <button class="arrow right" onclick="nextImage()">❯</button>
+        <p class="img-counter"><span id="imgCurrent">1</span> / <span id="imgTotal"></span></p>
+
+        <div class="thumbnail-container" id="thumbContainer"></div>
+    </div>
+
+    <!-- Right: Info -->
+    <div class="product-info">
+        <p class="detail-tag">Diamond Collection</p>
+        <h1>Luxury Diamond Ring</h1>
+        <h2>$299</h2>
+        <div class="rating">★★★★★ <span>(128 reviews)</span></div>
+        <p>Beautiful premium quality diamond ring. Perfect for weddings, engagements, birthdays and special gifts. Made with high-quality certified materials. Elegant, stylish and built to last a lifetime.</p>
+
+        <h3>Quantity</h3>
+        <input type="number" value="1" min="1" id="qty">
+
+        <div class="buttons">
+            <button class="cart" onclick="addCart('Diamond Ring')">
+                <i class="fa-solid fa-cart-shopping"></i> Add To Cart
+            </button>
+            <button class="buy" onclick="buyNow()">Buy Now</button>
+            <button class="wish" onclick="addWishlistItem('Diamond Ring')">❤️ Wishlist</button>
+        </div>
+
+        <div class="features-grid">
+            <div class="feat"><i class="fa-solid fa-gem"></i><span>Premium Diamond</span></div>
+            <div class="feat"><i class="fa-solid fa-star"></i><span>Elegant Design</span></div>
+            <div class="feat"><i class="fa-solid fa-shield-halved"></i><span>Lifetime Shine</span></div>
+            <div class="feat"><i class="fa-solid fa-gift"></i><span>Gift Ready</span></div>
+            <div class="feat"><i class="fa-solid fa-truck-fast"></i><span>Free Delivery</span></div>
+            <div class="feat"><i class="fa-solid fa-rotate-left"></i><span>7-Day Return</span></div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-bottom">
+        <p>© 2026 Luxury Jewellery Store. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+const images = [
+    "images/Diamond Ring/ring1.jpg","images/Diamond Ring/ring2.jpg",
+    "images/Diamond Ring/ring3.jpg","images/Diamond Ring/ring4.jpg",
+    "images/Diamond Ring/ring5.jpg","images/Diamond Ring/ring6.jpg",
+    "images/Diamond Ring/ring7.jpg","images/Diamond Ring/ring8.jpg",
+    "images/Diamond Ring/ring9.jpg","images/Diamond Ring/ring10.jpg",
+    "images/Diamond Ring/ring12.jpg","images/Diamond Ring/ring13.jpg",
+    "images/Diamond Ring/ring14.jpg","images/Diamond Ring/ring15.jpg",
+    "images/Diamond Ring/ring16.jpg","images/Diamond Ring/ring17.jpg",
+    "images/Diamond Ring/ring18.jpg","images/Diamond Ring/ring19.jpg",
+    "images/Diamond Ring/ring20.jpg","images/Diamond Ring/ring21.jpg",
+    "images/Diamond Ring/ring22.jpg","images/Diamond Ring/ring23.jpg",
+    "images/Diamond Ring/ring24.jpg","images/Diamond Ring/ring25.jpg",
+    "images/Diamond Ring/ring26.jpg","images/Diamond Ring/ring27.jpg",
+    "images/Diamond Ring/ring28.jpg","images/Diamond Ring/ring29.jpg",
+    "images/Diamond Ring/ring30.jpg","images/Diamond Ring/ring31.jpg",
+    "images/Diamond Ring/ring32.jpg","images/Diamond Ring/ring33.jpg"
+];
+let current = 0;
+
+// Build thumbnails
+const tc = document.getElementById("thumbContainer");
+document.getElementById("imgTotal").textContent = images.length;
+images.forEach(function(src, i) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Ring " + (i+1);
+    img.onclick = function(){ showImage(i); };
+    tc.appendChild(img);
+});
+
+function showImage(index) {
+    current = index;
+    document.getElementById("mainImage").src = images[current];
+    document.getElementById("imgCurrent").textContent = current + 1;
+    // Highlight active thumb
+    document.querySelectorAll(".thumbnail-container img").forEach(function(t,i){
+        t.style.borderColor = i === current ? "#FFD700" : "transparent";
+    });
+}
+function nextImage() { showImage((current + 1) % images.length); }
+function previousImage() { showImage((current - 1 + images.length) % images.length); }
+
+setInterval(nextImage, 3500);
+
+// Zoom
+const mi = document.getElementById("mainImage");
+mi.addEventListener("mouseover", function(){ mi.style.transform="scale(1.07)"; mi.style.transition=".4s"; });
+mi.addEventListener("mouseout",  function(){ mi.style.transform="scale(1)"; });
+
+function addCart(p)       { alert("✅ " + p + " Added To Cart!"); }
+function buyNow()         { alert("💎 Thank You For Your Purchase!"); }
+function addWishlistItem(p){ alert("❤️ " + p + " Added To Wishlist!"); }
+document.getElementById("qty").addEventListener("change", function(){ if(this.value<1) this.value=1; });
+showImage(0);
+</script>
+</body>
+</html>
